@@ -1,0 +1,90 @@
+@media screen and (max-width: 480px) {
+    .alarm-wrapper {
+        padding: 1.5rem;
+        border: none; /* Ta bort yttre kant på mobil för mer plats */
+        width: 100%;
+        height: 100vh;
+        border-radius: 0;
+    }
+
+    .numpad button {
+        padding: 25px; /* Större träffyta för fingrar */
+    }
+
+    .alarm-logo {
+        max-width: 180px;
+    }
+}
+
+/* --- LANDSKAPSLÄGE FÖR MOBIL --- */
+@media screen and (orientation: landscape) and (max-height: 500px) {
+    
+    body {
+        align-items: flex-start; /* Förhindrar att allt centreras vertikalt om sidan blir lång */
+        padding: 10px 0;
+    }
+
+    .alarm-wrapper {
+        display: grid;
+        grid-template-columns: 1fr 1.2fr; /* Delar upp skärmen i två kolumner */
+        gap: 20px;
+        max-width: 95%;
+        padding: 1rem;
+        height: auto;
+    }
+
+    /* Vänster sida: Header och Status */
+    .alarm-header {
+        grid-column: 1;
+    }
+
+    .alarm-logo {
+        max-width: 120px; /* Gör logon mindre för att spara plats */
+        margin-bottom: 5px;
+    }
+
+    .alarm-header h1 {
+        font-size: 1.2rem;
+    }
+
+    /* Höger sida: Numpad och Display */
+    .pin-interface {
+        grid-column: 2;
+        grid-row: 1 / 3; /* Låter numpaden sträcka sig ner */
+    }
+
+    .numpad {
+        gap: 5px; /* Tätare mellan knapparna */
+    }
+
+    .numpad button {
+        padding: 10px; /* Mycket mindre knappar vertikalt */
+        font-size: 1.2rem;
+    }
+
+    #pin-display {
+        padding: 10px;
+        font-size: 1.5rem;
+    }
+
+    /* Panikknappar - placeras under headern till vänster */
+    .emergency-triggers {
+        grid-column: 1;
+        flex-direction: row; /* Lägg dem på rad istället för lista */
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .panic-btn {
+        flex: 1;
+        padding: 8px;
+        font-size: 0.7rem;
+        margin-bottom: 0;
+    }
+
+    /* Loggen flyttas längst ner och spänner över båda kolumnerna */
+    .event-log {
+        grid-column: 1 / 3;
+        max-height: 120px; /* Begränsa höjden så den inte knuffar ut allt */
+    }
+}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wigell Alarm System v3.0</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+    <main class="alarm-wrapper">
+        <header class="alarm-header">
+            <img src="logo.png" alt="Wigell Security Logo" class="alarm-logo">
+            <h1>Systemstatus: <span id="status-indicator">Inaktiverat</span></h1>
+        </header>
+
+        <section class="emergency-triggers">
+            <button id="btn-fire" class="panic-btn">Brandlarm</button>
+            <button id="btn-burglary" class="panic-btn">Inbrottslarm</button>
+            <button id="btn-combined" class="panic-btn">Fullt Larm</button>
+        </section>
+
+        <section class="pin-interface">
+            <div id="lockout-timer" aria-live="assertive" style="color: var(--ws-gold); font-weight: bold; margin: 10px 0;"></div>
+            <div id="pin-display" aria-live="polite">****</div>
+            <div class="attempt-tracker" aria-label="Antal misslyckade försök">
+                <span class="dot" id="dot-1"></span>
+                <span class="dot" id="dot-2"></span>
+                <span class="dot" id="dot-3"></span>
+            </div>
+            <div id="error-message" role="alert" aria-describedby="pin-display" tabindex="-1"></div>
+            
+            <div class="numpad">
+                <button class="num">1</button><button class="num">2</button><button class="num">3</button>
+                <button class="num">4</button><button class="num">5</button><button class="num">6</button>
+                <button class="num">7</button><button class="num">8</button><button class="num">9</button>
+                <button id="btn-reset">C</button><button class="num">0</button><button id="btn-enter">#</button>
+            </div>
+        </section>
+
+        <section class="event-log">
+            <h2>Händelselogg</h2>
+            <ul id="log-list"></ul>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

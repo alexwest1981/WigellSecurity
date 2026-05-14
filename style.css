@@ -1,0 +1,161 @@
+:root {
+    --ws-navy: #373b44;          /* Din angivna bakgrundsfärg */
+    --ws-bg: #0a1d37;        /* Djup marinblå från logon */
+    --ws-gold: #c5a059;        /* Guldaccenten från logon */
+    --ws-gold-dim: #947a44;    /* Dovare guld för hovring */
+    --ws-text-light: #fdfcf8;  /* Krämvit för läsbarhet */
+    --ws-danger: #c0392b;      /* Standard röd för larm */
+    --ws-success: #27ae60;     /* Standard grön för säkert läge */
+}
+
+body {
+    background-color: var(--ws-bg);
+    color: var(--ws-text-light);
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.alarm-wrapper {
+    background: var(--ws-navy);
+    border: 2px solid var(--ws-gold);
+    padding: 2.5rem;
+    border-radius: 4px; /* Stramare kanter för säkerhetskänsla */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    max-width: 450px;
+    width: 90%;
+}
+
+.alarm-header {
+    text-align: center;
+    border-bottom: 1px solid var(--ws-gold);
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+}
+
+.alarm-logo {
+    max-width: 250px;
+    height: auto;
+    margin-bottom: 1rem;
+}
+
+/* Numpad Layout - Kritisk för användbarhet */
+.numpad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.numpad button {
+    background: transparent;
+    border: 1px solid var(--ws-gold);
+    color: var(--ws-gold);
+    font-size: 1.5rem;
+    padding: 20px;
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+.numpad button:hover {
+    background: var(--ws-gold);
+    color: var(--ws-navy);
+}
+
+.numpad button:active {
+    background-color: var(--ws-gold);
+    color: var(--ws-navy);
+    transform: scale(0.95); /* Knappen "trycks in" lite */
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.5);
+}
+
+.panic-btn {
+    background: var(--ws-danger);
+    color: white;
+    border: none;
+    padding: 15px;
+    margin-bottom: 10px;
+    width: 100%;
+    text-transform: uppercase;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.panic-btn:hover { background: #a03026; }
+
+/* PIN-display styling */
+#pin-display {
+    font-size: 2rem;
+    letter-spacing: 10px;
+    text-align: center;
+    padding: 20px;
+    background: #000000;
+    margin-bottom: 5px;
+}
+
+/* Statusindikator (G-krav) */
+#status-indicator.active { color: var(--ws-danger); text-shadow: 0 0 10px var(--ws-danger); }
+#status-indicator.deactivated { color: var(--ws-success); }
+
+/* WCAG: Fokusmarkering */
+button:focus {
+    outline: 3px solid #002855;
+    outline-offset: 2px;
+}
+
+#error-message {
+    color: #c0392b;
+    min-height: 1.5em;
+    margin: 10px 0;
+}
+
+.event-log {
+    margin-top: 2rem;
+    max-height: 200px;
+    overflow-y: auto;
+    font-size: 0.85rem;
+    border-top: 1px solid var(--ws-gold-dim);
+    padding-top: 1rem;
+}
+
+.event-log ul { list-style: none; padding: 0; }
+.event-log li { margin-bottom: 5px; border-bottom: 1px solid rgba(197, 160, 89, 0.2); padding-bottom: 3px; }
+
+.attempt-tracker {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 15px 0;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--ws-gold);
+    border-radius: 50%;
+    transition: background-color 0.3s;
+}
+
+.dot.fail {
+    background-color: var(--ws-danger);
+    box-shadow: 0 0 8px var(--ws-danger);
+    border-color: var(--ws-danger);
+}
+
+/* WCAG: Tydligare fokus för tangentbordsnavigering  */
+button:focus-visible {
+    outline: 3px solid var(--ws-gold);
+    outline-offset: 4px;
+}
+
+#lockout-timer {
+    text-align: center;
+    min-height: 1.5em; /* Förhindrar att layouten hoppar när texten dyker upp */
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ws-gold); /* Säkerställ att denna variabel matchar :root */
+}
